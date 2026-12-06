@@ -1,0 +1,32 @@
+{
+  "name": "campusfix-ai",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "description": "CampusFix AI - AI-Powered Smart Campus Issue Reporting and Resolution System",
+  "scripts": {
+    "dev": "next dev",
+    "build": "next build",
+    "start": "next start",
+    "test": "node --test",
+    "test:api": "node tests/api-smoke.js"
+  },
+  "engines": {
+    "node": ">=20.9"
+  },
+  "dependencies": {
+    "bcryptjs": "^3.0.3",
+    "jose": "^6.2.19",
+    "lucide-react": "^1.86.0",
+    "next": "^16.5.0",
+    "pg": "^8.23.1",
+    "react": "^19.3.1",
+    "react-dom": "^19.3.1",
+    "recharts": "^3.11.3"
+  },
+  "devDependencies": {
+    "autoprefixer": "^10.7.1",
+    "postcss": "^8.5.34",
+    "tailwindcss": "^3.4.19"
+  }
+}

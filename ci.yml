@@ -1,0 +1,30 @@
+# Continuous Integration: runs automatically on every push to GitHub.
+# It installs the project, runs the AI unit tests, builds the app,
+# then starts it and runs the full API test suite.
+name: CI
+
+on:
+  push:
+  pull_request:
+
+jobs:
+  test-and-build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+      - run: npm ci
+      - name: AI model unit tests
+        run: npm test
+      - name: Build
+        run: npm run build
+      - name: API end-to-end tests
+        run: |
+          npm start &
+          sleep 8
+          npm run test:api
+        env:
+          JWT_SECRET: ci-test-secret
