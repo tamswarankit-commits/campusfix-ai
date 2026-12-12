@@ -14,7 +14,8 @@ Campus complaints (electrical faults, water problems, Wi-Fi, cleanliness, safety
 ## 3. Modules
 | Module | Description |
 |---|---|
-| Authentication | Student registration/login, admin login, bcrypt password hashing, JWT session cookie, role-based access |
+| Authentication | Student registration/login, admin login, show/hide password, change password, bcrypt password hashing, JWT session cookie, role-based access |
+| Admin team | Main admin gives staff members admin access or removes it; only the main admin can manage the team |
 | Complaint management | Submit, list, filter, view details, status timeline, admin remarks, CSV export |
 | AI engine | Naive Bayes category classifier, priority detection, department routing, duplicate detection, summary, optional Gemini LLM |
 | Feedback | Student rates resolved complaints |
@@ -53,7 +54,7 @@ Critical 12 h · High 48 h · Medium 96 h · Low 168 h. Open complaints past the
 
 ## 7. Testing
 - **Unit tests** (`tests/classifier.test.js`): tokenizer, accuracy on unseen complaints, priority rules, duplicate detection
-- **API tests** (`tests/api-smoke.js`): 33 checks – registration, duplicate email, login, wrong password, forged/expired sessions, protected routes, AI classification and priority, complaint creation, validation, invalid IDs, role permissions (students can't see others' complaints or admin APIs), status updates, timeline, one-time feedback, analytics, CSV
+- **API tests** (`tests/api-smoke.js`): 44 checks – registration, duplicate email, login, wrong password, forged/expired sessions, protected routes, AI classification and priority, complaint creation, validation, invalid IDs, role permissions (students can't see others' complaints or admin APIs), status updates, timeline, one-time feedback, password change, admin team permissions (only main admin can add/remove, removed admin loses access instantly), analytics, CSV
 - **CI**: GitHub Actions runs all tests and a production build on every push
 
 ## 8. Future scope

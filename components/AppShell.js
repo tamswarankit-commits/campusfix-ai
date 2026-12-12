@@ -3,7 +3,7 @@ import Link from "next/link";
 import { usePathname, useRouter } from "next/navigation";
 import { useState } from "react";
 import {
-  BarChart3, ClipboardList, FilePlus2, LayoutDashboard, LogOut, Menu, Users, X, ShieldCheck, GraduationCap,
+  BarChart3, ClipboardList, FilePlus2, KeyRound, LayoutDashboard, LogOut, Menu, UserCog, Users, X, ShieldCheck, GraduationCap,
 } from "lucide-react";
 import Logo from "./Logo";
 
@@ -11,12 +11,15 @@ const NAV = {
   student: [
     { href: "/dashboard", label: "My Dashboard", icon: LayoutDashboard },
     { href: "/dashboard/new", label: "Raise Complaint", icon: FilePlus2 },
+    { href: "/dashboard/account", label: "My Account", icon: KeyRound },
   ],
   admin: [
     { href: "/admin", label: "Overview", icon: LayoutDashboard },
     { href: "/admin/complaints", label: "Manage Complaints", icon: ClipboardList },
     { href: "/admin/analytics", label: "Analytics & AI", icon: BarChart3 },
     { href: "/admin/users", label: "Students", icon: Users },
+    { href: "/admin/team", label: "Admin Team", icon: UserCog },
+    { href: "/admin/account", label: "My Account", icon: KeyRound },
   ],
 };
 

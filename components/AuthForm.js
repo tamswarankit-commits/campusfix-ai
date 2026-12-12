@@ -3,6 +3,7 @@ import { useState } from "react";
 import Link from "next/link";
 import { useRouter } from "next/navigation";
 import { Loader2, LogIn, UserPlus } from "lucide-react";
+import PasswordInput from "./PasswordInput";
 
 const BRANCHES = [
   "Computer Science", "Data Science", "Artificial Intelligence", "Electronics", "Electrical",
@@ -76,7 +77,7 @@ export default function AuthForm({ mode }) {
       )}
       <div>
         <label className="label">Password</label>
-        <input className="input" type="password" value={form.password} onChange={set("password")} placeholder={isLogin ? "Your password" : "At least 6 characters"} required minLength={isLogin ? 1 : 6} />
+        <PasswordInput value={form.password} onChange={set("password")} placeholder={isLogin ? "Your password" : "At least 6 characters"} minLength={isLogin ? 1 : 6} autoComplete={isLogin ? "current-password" : "new-password"} />
       </div>
 
       {error && <p className="rounded-md border border-red-200 bg-red-50 px-3 py-2 text-sm text-red-700">{error}</p>}

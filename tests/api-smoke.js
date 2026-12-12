@@ -1,4 +1,4 @@
-// End-to-end API test (33 checks). Start the app first (npm run dev or npm start), then run:
+// End-to-end API test (44 checks). Start the app first (npm run dev or npm start), then run:
 //   npm run test:api
 // To test the live Vercel site:
 //   BASE_URL=https://your-app.vercel.app npm run test:api      (Mac/Linux)
@@ -113,6 +113,36 @@ async function main() {
   const other = await call("/api/auth/register", { method: "POST", body: { name: "Other Student", email: `other${Date.now()}@college.edu`, password: "secret123", studentId: "BT99TEST02" } });
   const peek = await call(`/api/complaints/${id}`, { cookie: other.cookie });
   check("students cannot open others' complaints", peek.status === 403);
+
+  // --- password change (student)
+  const badPw = await call("/api/auth/change-password", { method: "POST", cookie: student, body: { currentPassword: "wrong", newPassword: "newsecret1" } });
+  check("password change rejects wrong current password", badPw.status === 401);
+  const pw = await call("/api/auth/change-password", { method: "POST", cookie: student, body: { currentPassword: "secret123", newPassword: "newsecret1" } });
+  check("student can change password", pw.status === 200);
+  const oldPw = await call("/api/auth/login", { method: "POST", body: { email, password: "secret123" } });
+  const newPw = await call("/api/auth/login", { method: "POST", body: { email, password: "newsecret1" } });
+  check("old password stops working, new one works", oldPw.status === 401 && newPw.status === 200);
+
+  // --- admin team (main admin adds / removes admins)
+  const staffEmail = `staff${Date.now()}@college.edu`;
+  const byStudent = await call("/api/admins", { method: "POST", cookie: student, body: { name: "Hacker", email: "h@x.edu", password: "secret123" } });
+  check("students cannot create admins", byStudent.status === 403);
+  const addStaff = await call("/api/admins", { method: "POST", cookie: admin, body: { name: "Test Staff", email: staffEmail, password: "staff123", department: "IT Services" } });
+  check("main admin can add an admin", addStaff.status === 201 && addStaff.data.admin?.role === "admin");
+  const staffLogin = await call("/api/auth/login", { method: "POST", body: { email: staffEmail, password: "staff123" } });
+  check("new admin can log in", staffLogin.status === 200 && staffLogin.data.user?.role === "admin");
+  const staffAnalytics = await call("/api/analytics", { cookie: staffLogin.cookie });
+  check("new admin has admin access", staffAnalytics.status === 200);
+  const staffAdds = await call("/api/admins", { method: "POST", cookie: staffLogin.cookie, body: { name: "Another", email: `a${Date.now()}@x.edu`, password: "secret123" } });
+  check("only the main admin can add admins", staffAdds.status === 403);
+  const list = await call("/api/admins", { cookie: admin });
+  const mainId = list.data.admins?.find((a) => a.isMain)?.id;
+  const removeMain = await call(`/api/admins/${mainId}`, { method: "DELETE", cookie: admin });
+  check("main admin cannot be removed", removeMain.status === 400);
+  const removeStaff = await call(`/api/admins/${addStaff.data.admin?.id}`, { method: "DELETE", cookie: admin });
+  check("main admin can remove an admin", removeStaff.status === 200);
+  const afterRemove = await call("/api/analytics", { cookie: staffLogin.cookie });
+  check("removed admin loses access immediately", afterRemove.status === 401);
 
   const analytics = await call("/api/analytics", { cookie: admin });
   check("analytics returns stats & insights", analytics.data.stats?.total > 0 && analytics.data.insights?.length > 0);

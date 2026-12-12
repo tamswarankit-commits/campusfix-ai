@@ -175,7 +175,7 @@ set BASE_URL=https://YOUR-LINK.vercel.app&& npm run test:api
 # Mac / Linux
 BASE_URL=https://YOUR-LINK.vercel.app npm run test:api
 ```
-It should print `33 passed, 0 failed`. (It creates one test student and complaint.)
+It should print `44 passed, 0 failed`. (It creates one test student and complaint.)
 
 ---
 

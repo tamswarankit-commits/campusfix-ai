@@ -20,7 +20,7 @@ export default async function UsersPage() {
             <tr><th>Name</th><th>Student ID</th><th>Branch</th><th>Email</th><th>Phone</th><th>Complaints</th><th>Joined</th></tr>
           </thead>
           <tbody>
-            {users.map((u) => (
+            {students.map((u) => (
               <tr key={u.id}>
                 <td className="font-medium">
                   {u.name}

@@ -18,6 +18,10 @@ All endpoints return JSON. Login sets an **httpOnly cookie** (`campusfix_session
 | GET | `/api/analytics` | admin | Stats, chart data, AI insights |
 | GET | `/api/users` | admin | All users with complaint counts |
 | GET | `/api/health` | public | Server, database and AI status |
+| POST | `/api/auth/change-password` | logged in | Change own password `{ currentPassword, newPassword }` |
+| GET | `/api/admins` | admin | List admin accounts |
+| POST | `/api/admins` | main admin | Add an admin `{ name, email, password, department?, phone? }` |
+| DELETE | `/api/admins/:id` | main admin | Remove an admin (main admin can't be removed) |
 
 ## Examples
 

@@ -36,6 +36,8 @@ CampusFix AI lets students report campus problems (broken fan, no Wi-Fi, water l
 - Manage complaints: search + filters (status, priority, category, department), update status, re-assign department, add remarks
 - Analytics: 30-day trend, category / department / priority / status charts, hotspots, department performance
 - Student list, CSV export (opens in Excel)
+- **Admin Team**: the main admin (from `ADMIN_EMAIL`) can give staff members admin access or remove it
+- **My Account** for everyone: profile details and change password (show/hide password on every password field)
 
 ![Admin dashboard](docs/screenshots/admin-overview.png)
 
@@ -130,7 +132,7 @@ Open http://localhost:3000. Without a `DATABASE_URL` the app runs in **demo mode
 
 ```bash
 npm test            # AI unit tests (accuracy, priority, duplicates)
-npm run test:api    # 33 end-to-end API checks (start the app first)
+npm run test:api    # 44 end-to-end API checks (start the app first)
 ```
 
 GitHub Actions runs both automatically on every push.

@@ -13,7 +13,7 @@
 
 ## Instructions for the AI assistant
 
-You are helping a college student deploy a **finished, already-tested** project. The code works: the build passes, 6 unit tests and 33 end-to-end API tests pass on PostgreSQL and in demo mode. Your job is **only** to help with accounts, uploading and deployment settings, one step at a time, in simple language.
+You are helping a college student deploy a **finished, already-tested** project. The code works: the build passes, 6 unit tests and 44 end-to-end API tests pass on PostgreSQL and in demo mode. Your job is **only** to help with accounts, uploading and deployment settings, one step at a time, in simple language.
 
 ### Rules (follow strictly)
 1. **Do not change the application code** unless an error message clearly points to a file. Never rewrite the project, never switch frameworks, never add Prisma, Drizzle, Supabase, MongoDB, Firebase, Docker or a separate backend server. None are needed.
@@ -70,7 +70,7 @@ You are helping a college student deploy a **finished, already-tested** project.
 7. Open `https://<project>.vercel.app/api/health`. Expected:
    `{"status":"ok","database":"PostgreSQL (connected)", ...}`
 8. Test: login as student, raise a complaint, login as admin, change status. Optional automated check from the project folder:
-   `BASE_URL=https://<project>.vercel.app npm run test:api` → expect `33 passed, 0 failed`.
+   `BASE_URL=https://<project>.vercel.app npm run test:api` → expect `44 passed, 0 failed`.
 
 ---
 
