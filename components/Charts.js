@@ -15,10 +15,10 @@ const tooltipStyle = { contentStyle: { borderRadius: 6, borderColor: "#e2e8f0", 
 export function CategoryBar({ data, height = 300 }) {
   return (
     <ResponsiveContainer width="100%" height={height}>
-      <BarChart data={data} layout="vertical" margin={{ left: 20, right: 20 }}>
+      <BarChart data={data} layout="vertical" margin={{ left: 0, right: 12 }}>
         <CartesianGrid strokeDasharray="3 3" horizontal={false} stroke="#e2e8f0" />
         <XAxis type="number" allowDecimals={false} tick={axis} />
-        <YAxis type="category" dataKey="name" width={150} tick={axis} />
+        <YAxis type="category" dataKey="name" width={118} tick={{ ...axis, fontSize: 10 }} />
         <Tooltip {...tooltipStyle} cursor={{ fill: "#eef3fa" }} />
         <Bar dataKey="value" name="Complaints" fill={NAVY} radius={[0, 4, 4, 0]} barSize={16} />
       </BarChart>

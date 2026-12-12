@@ -36,7 +36,7 @@ export default async function AdminHome() {
         <Link href="/admin/complaints?status=Pending" className="btn-primary">Review pending ({s.pending})</Link>
       </PageHeader>
 
-      <div className="grid gap-4 sm:grid-cols-2 xl:grid-cols-4">
+      <div className="grid grid-cols-2 gap-3 sm:gap-4 xl:grid-cols-4">
         <StatCard label="Total complaints" value={s.total} icon={Inbox} accent="navy" hint={`${s.resolutionRate}% resolved`} />
         <StatCard label="Pending" value={s.pending} icon={Clock} accent="amber" />
         <StatCard label="In progress" value={s.inProgress} icon={Loader} accent="blue" />

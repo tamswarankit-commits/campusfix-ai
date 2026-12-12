@@ -19,7 +19,7 @@ export default async function AnalyticsPage() {
     <>
       <PageHeader title="Analytics & AI Insights" subtitle="Understand where problems happen and how quickly they are solved." />
 
-      <div className="grid gap-4 sm:grid-cols-2 xl:grid-cols-4">
+      <div className="grid grid-cols-2 gap-3 sm:gap-4 xl:grid-cols-4">
         <StatCard label="AI engine" value={<span className="text-lg">{aiEngine}</span>} icon={Cpu} accent="navy" />
         <StatCard label="AI accuracy" value={a.aiAccuracy !== null ? `${a.aiAccuracy}%` : "-"} icon={Brain} accent="green" hint="Predictions kept unchanged by admin" />
         <StatCard label="Avg. AI confidence" value={a.avgConfidence !== null ? `${a.avgConfidence}%` : "-"} icon={Gauge} accent="blue" />

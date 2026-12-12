@@ -24,7 +24,7 @@ export default async function StudentDashboard({ searchParams }) {
         <Link href="/dashboard/new" className="btn-primary"><FilePlus2 size={16} /> Raise New Complaint</Link>
       </PageHeader>
 
-      <div className="grid gap-4 sm:grid-cols-2 xl:grid-cols-4">
+      <div className="grid grid-cols-2 gap-3 sm:gap-4 xl:grid-cols-4">
         <StatCard label="Total raised" value={s.total} icon={Inbox} accent="navy" />
         <StatCard label="Pending" value={s.pending} icon={Clock} accent="amber" hint="Waiting for action" />
         <StatCard label="In progress" value={s.inProgress} icon={Loader} accent="blue" hint="Being worked on" />
